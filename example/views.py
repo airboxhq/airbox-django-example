@@ -3,7 +3,7 @@ import os
 from django.http import JsonResponse
 from airboxhq import Airbox
 
-client = Airbox(api_key=os.environ["WHATSAPP_API_KEY"])
+client = Airbox(api_key=os.environ["AIRBOX_API_KEY"])
 
 
 def send_text(request):

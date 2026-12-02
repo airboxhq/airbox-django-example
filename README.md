@@ -1,14 +1,14 @@
 # Airbox Django example
 
-Send a WhatsApp message with [Airbox](https://github.com/airboxhq) from a Django view: one call to the Airbox API, which sends WhatsApp and Instagram messages through one REST API.
+Send WhatsApp and Instagram messages with [Airbox](https://github.com/airboxhq) from a Django view: one REST API for both. The example sends on WhatsApp. To send on Instagram, set `channel` to `instagram` and `to` to the `from` of the customer's message.
 
 ## Run it
 
-1. Get a test key: sign up at https://crm.fintelligence.kz/register/integrator. A test key sends to a simulator, so nothing reaches a real phone.
+1. Get a test key: sign up at `<SIGNUP_URL>`. A test key sends to a simulator, so nothing reaches a real phone.
 2. Put it in the environment:
 
    ```bash
-   export WHATSAPP_API_KEY=your-test-key
+   export AIRBOX_API_KEY=your-test-key
    ```
 
 3. Install and start the server:
