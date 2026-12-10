@@ -3,8 +3,7 @@ import os
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
-from airboxhq import Airbox
-from standardwebhooks.webhooks import Webhook
+from airboxhq import Airbox, MessageReceivedEvent, WebhookVerificationError, verify_webhook
 
 client = Airbox(api_key=os.environ["AIRBOX_API_KEY"])
 
@@ -22,14 +21,12 @@ def send_text(request):
 @csrf_exempt
 @require_POST
 def webhook(request):
-    signer = Webhook(os.environ["WEBHOOK_SECRET"])
-
     try:
-        event = signer.verify(request.body, dict(request.headers))
-    except Exception:
+        event = verify_webhook(request.body, request.headers)
+    except WebhookVerificationError:
         return HttpResponse(status=400)
 
-    if event["type"] == "message.received":
-        print(event["data"]["from"], event["data"].get("text", {}).get("body"))
+    if isinstance(event, MessageReceivedEvent):
+        print(event.data["from"], event.data.get("text", {}).get("body"))
 
     return HttpResponse(status=200)
